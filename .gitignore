@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local secrets and generated sessions
+.env
+.env.*
+*.key
+browser_sessions/
+browser_sessions_bidirectional/
+sessions/

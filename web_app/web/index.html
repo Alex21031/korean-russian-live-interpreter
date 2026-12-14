@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Translate 즉시 통역과 Flash 후보정</title><link rel="stylesheet" href="/style.css"><style>
+/* Compatibility with a server started before continuous captions were added. */
+#captions .revision{display:inline!important;white-space:pre-wrap;font-size:23px!important;line-height:1.9!important;margin:0!important;padding:0!important;border:0!important}
+#captions .revision small{display:none!important}
+</style></head>
+<body><main>
+<header><h1>러시아어 한국어 실시간 통역</h1><p class="intro">초안은 바로 표시하고, 보정이 도착하면 해당 구간을 갱신합니다.</p><span id="model" class="badge">연결 준비 중</span></header>
+<section class="panel controls">
+<button id="change-key" class="quiet">API 키 입력 / 변경</button>
+<div id="key-panel" hidden><label for="api-key">Gemini API 키</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="API 키 입력"></div>
+<label for="input-mode">음성 입력</label><select id="input-mode"><option value="file">MP3 · WAV 파일</option><option value="microphone">마이크</option></select>
+<div id="file-controls"><label class="file-label" for="audio-file">러시아어 음성 파일</label><input id="audio-file" type="file" accept="audio/*"><p id="file-name" class="hint">음성 파일을 선택하세요.</p>
+<label class="volume" for="volume">원음 볼륨 <input id="volume" type="range" min="0" max="200" value="100"><span id="volume-value">100%</span></label></div>
+<select id="policy" hidden><option value="live">실시간 후보정</option></select><p id="policy-state" hidden></p>
+<div class="actions"><button id="start" disabled>통역 시작</button><button id="stop" class="secondary" disabled>입력 종료</button><button id="end" class="secondary" disabled>세션 종료</button></div>
+</section>
+<div class="status-bar"><span id="status" role="status">준비됨</span><span id="progress"></span><span id="turns"></span></div>
+<div class="meter"><div id="level"></div></div><p id="message" role="alert"></p><p id="edit-timing" class="hint"></p>
+<div class="comparison">
+<section class="panel engine teacher"><div class="engine-header"><div><span class="engine-label">즉시 출력 <mark class="caption-edit-key caption-edit-removed">수정 전 표현</mark></span><h2>Translate 초안</h2></div><button id="download-raw" class="quiet" disabled>초안 저장</button></div><div class="caption-scroll"><p id="raw-text" class="placeholder">원음을 기다리고 있습니다.</p></div></section>
+<section class="panel engine flash"><div class="engine-header"><div><span class="engine-label">초안 먼저 · 연속 자막 <mark class="caption-edit-key caption-edit-added">수정된 표현</mark></span><h2>Flash 후보정</h2></div><button id="download" class="quiet" disabled>통역 저장</button></div><div id="captions" class="caption-scroll" aria-live="polite"><p class="placeholder">초안부터 바로 표시합니다.</p></div></section>
+</div>
+<details class="panel russian"><summary>러시아어 인식문 보기</summary><p id="russian">수신한 인식문이 여기에 표시됩니다.</p><button id="download-russian" class="quiet" disabled>러시아어 저장</button></details>
+<footer id="save-location"></footer></main><script src="/app.js"></script></body></html>
